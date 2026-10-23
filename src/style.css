@@ -16,7 +16,8 @@
     --secDark: #0a0e17;
     --surfaceCard: #182032;
     --surfaceCardHover: #1f2a42;
-    --clor: #d7b4f3;
+    --clor-rgb: 215, 180, 243;
+    --clor: rgb(var(--clor-rgb));
     --clor2: skyblue;
     --accentCyan: #00d2ee;
     --accentCyanGlow: rgba(0, 210, 238, 0.4);
@@ -585,7 +586,7 @@ header {
 }
 
 .card {
-    --transitionTime: 0.25s;
+    --transitionTime: 0.28s;
     width: 100%;
     background: var(--surfaceCard);
     border: 2px solid var(--primaryColor);
@@ -593,19 +594,29 @@ header {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: all var(--transitionTime) ease-in-out;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    transition: transform var(--transitionTime) cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow var(--transitionTime) cubic-bezier(0.16, 1, 0.3, 1),
+                border-color var(--transitionTime) ease;
 }
 
 @media (hover: hover) {
     .card:hover {
         transform: scale(1.03);
-        box-shadow: 0 0 1.2rem 0.35rem var(--clor), 0 0 2rem rgba(215, 180, 243, 0.4);
+        box-shadow: 
+            0 12px 32px -4px rgba(0, 0, 0, 0.65),
+            0 0 10px var(--clor),
+            0 0 24px rgba(var(--clor-rgb), 0.45),
+            0 0 48px rgba(var(--clor-rgb), 0.2);
         border-color: cyan;
     }
 }
 
 .card:active {
     transform: scale(0.99);
+    box-shadow: 
+        0 6px 16px rgba(0, 0, 0, 0.5),
+        0 0 12px var(--clor);
 }
 
 .thumbnail {
@@ -684,7 +695,7 @@ header {
    -------------------------------------------------------------------------- */
 #music-section {
     position: relative;
-    background: linear-gradient(to bottom, #d7b4f3 0%, var(--primaryColor) 100%);
+    background: linear-gradient(to bottom, var(--clor) 0%, var(--primaryColor) 100%);
     padding: clamp(4.5rem, 8vw, 6rem) clamp(1rem, 3.5vw, 2rem) clamp(4rem, 6vw, 5.5rem);
     margin: 0;
 }
