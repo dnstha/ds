@@ -2,12 +2,11 @@
    Dinesh Shrestha Portfolio (DSA) - Main Stylesheet
    Modern Geometric & Minimalist Dark/Mint Aesthetic
    Theme Palette:
-     - Mint Base: #CFFFEE
-     - Space Navy: #121826
-     - Deep Dark: #0a0e17
-     - Surface Dark: #182032
-     - Cyan Accent: #00d2ee
-     - Lavender Accent: #d7b4f3
+     - Primary / Mint: #CFFFEE (--primaryColor)
+     - Secondary / Dark: #121826 (--secColor) -> Navbar, Projects, Footer, Preloader
+     - Accent Glow: #d7b4f3 (--clor, lavender)
+     - Accent Cyan: #00d2ee (--accentCyan)
+     - Nav Text: lavender
    ========================================================================== */
 
 :root {
@@ -133,17 +132,16 @@ a {
 
 /* --------------------------------------------------------------------------
    Header & Desktop Navigation
+   Theme: Pure --secColor (#121826) with Lavender & Mint (#CFFFEE)
    -------------------------------------------------------------------------- */
 header {
     position: sticky;
     top: 0;
     width: 100%;
     height: var(--header-height);
-    background: rgba(18, 24, 38, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(207, 255, 238, 0.14);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+    background: var(--secColor);
+    border-bottom: 2px solid rgba(207, 255, 238, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -188,7 +186,7 @@ header {
 .nav-link {
     font-size: 1.05rem;
     font-weight: 500;
-    color: #e2e8f0;
+    color: lavender;
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
@@ -258,12 +256,10 @@ header {
         list-style: none;
         margin: 0;
         padding: 0.45rem;
-        background: rgba(18, 24, 38, 0.97);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(207, 255, 238, 0.2);
+        background: var(--secColor);
+        border: 1px solid rgba(207, 255, 238, 0.25);
         border-radius: 12px;
-        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55), 0 0 15px rgba(207, 255, 238, 0.08);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 15px rgba(207, 255, 238, 0.08);
     }
 
     .project-list li {
@@ -279,7 +275,7 @@ header {
         gap: 0.7rem;
         padding: 0.65rem 0.95rem;
         border-radius: 8px;
-        color: #cbd5e1;
+        color: lavender;
         font-size: 0.95rem;
         font-weight: 500;
         letter-spacing: 0.2px;
@@ -759,15 +755,16 @@ header {
 
 /* --------------------------------------------------------------------------
    Footer
+   Theme: Pure --secColor (#121826) with Mint (#CFFFEE)
    -------------------------------------------------------------------------- */
 footer {
-    background: var(--secDark);
-    border-top: 1px solid rgba(207, 255, 238, 0.12);
+    background: var(--secColor);
+    border-top: 1px solid rgba(207, 255, 238, 0.15);
     padding: clamp(1.8rem, 4vw, 2.4rem) 1.25rem;
     text-align: center;
-    color: #94a3b8;
-    font-size: clamp(0.85rem, 2vw, 0.95rem);
-    font-weight: 400;
+    color: var(--primaryColor);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    font-weight: 500;
     letter-spacing: 0.3px;
     position: relative;
     z-index: 10;
@@ -812,6 +809,7 @@ footer p {
     header {
         height: 4.6rem;
         padding: 0 1.25rem;
+        background: var(--secColor);
     }
 
     #logo {
@@ -840,11 +838,9 @@ footer p {
         max-height: calc(100vh - 4.6rem);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        background: rgba(14, 20, 32, 0.98);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        border-bottom: 1px solid rgba(207, 255, 238, 0.2);
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+        background: var(--secColor);
+        border-bottom: 2px solid rgba(207, 255, 238, 0.25);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
         padding: 1rem 1.25rem 1.5rem;
         gap: 0.5rem;
         z-index: 1100;
@@ -862,18 +858,18 @@ footer p {
         width: 100%;
         padding: 0.85rem 1.1rem;
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(207, 255, 238, 0.1);
         font-size: 1.05rem;
         font-weight: 600;
-        color: #f1f5f9;
+        color: lavender;
     }
 
     .nav-link:hover,
     .nav-link:active {
         background: rgba(207, 255, 238, 0.1);
         color: var(--primaryColor);
-        border-color: rgba(207, 255, 238, 0.25);
+        border-color: rgba(207, 255, 238, 0.3);
     }
 
     /* Mobile Projects Accordion */
@@ -910,7 +906,7 @@ footer p {
         list-style: none;
         margin: 0 0 0 1rem;
         padding: 0.3rem 0 0.3rem 0.6rem;
-        background: rgba(0, 0, 0, 0.25);
+        background: rgba(0, 0, 0, 0.35);
         border: none;
         border-left: 2px solid var(--primaryColor);
         border-radius: 0 10px 10px 0;
@@ -927,7 +923,7 @@ footer p {
         gap: 0.7rem;
         padding: 0.75rem 1rem;
         font-size: 0.98rem;
-        color: #cbd5e1;
+        color: lavender;
         border-radius: 8px;
         transition: all 0.2s ease;
     }
@@ -942,6 +938,7 @@ footer p {
 @media (max-width: 480px) {
     header {
         padding: 0 1rem;
+        background: var(--secColor);
     }
 
     #intro-section {
