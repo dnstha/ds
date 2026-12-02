@@ -1,60 +1,72 @@
 <!DOCTYPE html>
-<html lang = 'en'>
+<html lang="en">
 <head>
-	<meta charset = 'utf-8'>
-	<meta name= 'viewport' content='width=device-width, initial-scale=1.0'>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#CFFFEE">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
-	<!-- <meta name = "Description" content="This is description"> -->
-	<meta name = "robots" content="INDEX, FOLLOW">
+	<meta name="robots" content="INDEX, FOLLOW">
 
 	<title>DSA</title>
 
-	<link rel = "icon" href = "Logo.svg">
+	<link rel="icon" href="Logo.svg">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-	<link rel = "stylesheet" type="text/css" href = "src/style.css">
+	<link rel="stylesheet" type="text/css" href="src/style.css">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="Images/Icon/LogoBG.png">
 </head>
     <body>
-        <!-- <canvas>
-            <script src = "./canvas.js"></script>
-        </canvas> -->
-
         <!-- Preloader -->
         <div class="preloader"></div>
-
 
         <!-- navigation section -->
         <header>
             <div id="pageLogo">
-                <a href="https://www.dstha.com.np"><img id = "logo" src = "./Images/Icon/Icon.svg" alt = "Logo not found!"></a>
+                <a href="https://www.dstha.com.np" aria-label="Home"><img id="logo" src="./Images/Icon/Icon.svg" alt="Dinesh Shrestha Logo"></a>
             </div>               
 
-            <label id = "navMenu" for="navBtn">
-                <div class="hamburger"></div>
-                <div class="hamburger"></div>
-                <div class="hamburger"></div>
+            <label id="navMenu" for="navBtn" aria-label="Toggle Navigation">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
             </label>
-            <input id="navBtn" type="checkbox">
+            <input id="navBtn" type="checkbox" aria-label="Menu state">
 
             <div id="navigation">
-                <div id="projects" class="nav-title">
-                    <div id="projects-title" class="nav-title">
-                        <i class="fa-solid fa-list-check"></i> Projects
+                <div id="projects" class="nav-item">
+                    <div id="projects-title" class="nav-link" role="button" tabindex="0" aria-expanded="false">
+                        <span class="nav-link-content">
+                            <i class="fa-solid fa-shapes"></i>
+                            <span>Projects</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down nav-caret"></i>
                     </div>
                     <div class="project-list">
                         <ul>
-                            <li><a href="./MathsFrontPage/MathPage.html">Mathematics</a></li>
-                            <li><a href="./Others.html">Others</a></li>
+                            <li><a href="./MathsFrontPage/MathPage.html"><i class="fa-solid fa-square-root-variable"></i> <span>Mathematics</span></a></li>
+                            <li><a href="./Others.html"><i class="fa-solid fa-cubes"></i> <span>Others</span></a></li>
                         </ul>
                     </div>
                 </div>
-                <div class="nav-title">
-                    <a href="https://www.youtube.com/@d_stha/featured" target="blank"><i class="fa-brands fa-youtube"></i> Watch</a>
+                <div class="nav-item">
+                    <a class="nav-link" href="https://www.youtube.com/@d_stha/featured" target="_blank" rel="noopener noreferrer">
+                        <span class="nav-link-content">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>Watch</span>
+                        </span>
+                    </a>
                 </div>
-                <div class="nav-title">
-                    <a href="https://www.youtube.com/@sajek_1/featured" target="blank"><i class="fa-solid fa-music"></i> Listen</a>
+                <div class="nav-item">
+                    <a class="nav-link" href="https://www.youtube.com/@sajek_1/featured" target="_blank" rel="noopener noreferrer">
+                        <span class="nav-link-content">
+                            <i class="fa-solid fa-music"></i>
+                            <span>Listen</span>
+                        </span>
+                    </a>
                 </div>
             </div>
         </header>
@@ -63,66 +75,83 @@
         <main>
             <!-- intro -->
             <div id="intro-section" class="set-bg">
-                <h1 class="set-margin-left">
-                    Hi! I am Dinesh.         
-                </h1>
-                <p class="set-margin-left">
-                    Welcome to my website!
-                </p>
+                <div class="intro-container">
+                    <h1>
+                        Hi, I am Dinesh!         
+                    </h1>
+                    <p>
+                        Welcome to my website!
+                    </p>
+                </div>
             </div>
-
 
             <!-- About -->
             <div id="about-section" class="set-bg">
-                <p class="set-margin-left center">
-                    An Avid Learner . . .
-                </p>
-                <p class="set-margin-left">
-                    As someone passionate about mathematics, I see programming as an exciting way to bring my ideas and imagination to life. It allows me to build interactive tools and animations where I can apply my knowledge in a practical and creative way.
-                </p>
+                <div class="about-card">
+                    <p class="about-badge center">
+                        <i class="fa-solid fa-compass"></i> An Avid Learner . . .
+                    </p>
+                    <p class="about-body">
+                        As someone passionate about mathematics, I see programming as an exciting way to bring my ideas and imagination to life. It allows me to build interactive tools and animations where I can apply my knowledge in a practical and creative way.
+                    </p>
+                </div>
             </div>
 
             <!-- Some of my projects -->
             <div id="project-section" class="set-bg">
-                <h2 class="center underline">Some of my projects</h2>
-                <p class="set-margin-left">
-                    Here are some of my projects. You can see the full list on the project section in the navigation bar.
-                </p>
+                <div class="project-header">
+                    <h2 class="center underline">Some of my projects</h2>
+                    <p class="center project-subtitle">
+                        Here are some of my projects. You can see the full list on the project section in the navigation bar.
+                    </p>
+                </div>
                 <!-- Project list -->
                 <div id="demoProjects">
                     <div class="card">
                         <div class="thumbnail" id="derivative">
-                            <a href="./MATHS_PROJECTS/Derivative_Concept/mainPage.html"></a>
+                            <a href="./MATHS_PROJECTS/Derivative_Concept/mainPage.html" aria-label="Derivative Concept"></a>
                         </div>
                         <div class="anchor">
-                            <a href="./MATHS_PROJECTS/Derivative_Concept/mainPage.html">DERIVATIVE CONCEPT</a>
+                            <a href="./MATHS_PROJECTS/Derivative_Concept/mainPage.html">
+                                <span>DERIVATIVE CONCEPT</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
 
                     <div class="card">
                         <div class="thumbnail" id="reflection">
-                            <a href="./MATHS_PROJECTS/Transformation/Reflection/mainfile.html"></a>
+                            <a href="./MATHS_PROJECTS/Transformation/Reflection/mainfile.html" aria-label="Reflection"></a>
                         </div>
                         <div class="anchor">
-                            <a href="./MATHS_PROJECTS/Transformation/Reflection/mainfile.html">REFLECTION</a>
+                            <a href="./MATHS_PROJECTS/Transformation/Reflection/mainfile.html">
+                                <span>REFLECTION</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
 
                     <div class="card">
                         <div class="thumbnail" id="scaling">
-                            <a href="./MATHS_PROJECTS/Transformation/Scaling/scalingMainPage.html"></a>
+                            <a href="./MATHS_PROJECTS/Transformation/Scaling/scalingMainPage.html" aria-label="Enlargement and Reduction"></a>
                         </div>
                         <div class="anchor">
-                            <a href="./MATHS_PROJECTS/Transformation/Scaling/scalingMainPage.html">ENLARGEMENT AND REDUCTION</a>
+                            <a href="./MATHS_PROJECTS/Transformation/Scaling/scalingMainPage.html">
+                                <span>ENLARGEMENT AND REDUCTION</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
 
                     <div class="card">
                         <div class="thumbnail" id="ellipse">
-                            <a href="./MATHS_PROJECTS/Ellipse/ellipseMainPage.html"></a>
+                            <a href="./MATHS_PROJECTS/Ellipse/ellipseMainPage.html" aria-label="Ellipse Animation"></a>
                         </div>
                         <div class="anchor">
-                            <a href="./MATHS_PROJECTS/Ellipse/ellipseMainPage.html">ELLIPSE ANIMATION</a>
+                            <a href="./MATHS_PROJECTS/Ellipse/ellipseMainPage.html">
+                                <span>ELLIPSE ANIMATION</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -130,23 +159,36 @@
 
             <!-- Music -->
             <div id="music-section" class="set-bg">
-                <p class="set-margin-left">
-                    I also love listening to music, playing musical instruments, and singing songs.
-                </p>
-                <!-- embeded youtube videos -->
-                <div>
-                    <iframe loading="lazy" src="https://www.youtube.com/embed/owTntLJgNwo?si=c89Uiq8OuA1ni6VI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                    <iframe loading="lazy" src="https://www.youtube.com/embed/d2i7cyA54vg?si=NNduzexk4Fx-ijh4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                    <iframe loading="lazy" src="https://www.youtube.com/embed/fB_bwQ3jcKo?si=yzcV7KT1-XgQ9HVc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                    <iframe loading="lazy" src="https://www.youtube.com/embed/bYR3aI3kb8w?si=F8CZ-kNde2Ak5toB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <div class="music-header">
+                    <h2 class="center music-title"><i class="fa-solid fa-music"></i> Soundscapes &amp; Melody</h2>
+                    <p class="center music-subtitle">
+                        I also love listening to music, playing musical instruments, and singing songs.
+                    </p>
+                </div>
+                <!-- embedded youtube videos -->
+                <div class="video-grid">
+                    <div class="video-card">
+                        <iframe loading="lazy" src="https://www.youtube.com/embed/owTntLJgNwo?si=c89Uiq8OuA1ni6VI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-card">
+                        <iframe loading="lazy" src="https://www.youtube.com/embed/d2i7cyA54vg?si=NNduzexk4Fx-ijh4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-card">
+                        <iframe loading="lazy" src="https://www.youtube.com/embed/fB_bwQ3jcKo?si=yzcV7KT1-XgQ9HVc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-card">
+                        <iframe loading="lazy" src="https://www.youtube.com/embed/bYR3aI3kb8w?si=F8CZ-kNde2Ak5toB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
                 </div>
             </div>
 
         </main>
         <footer>
-            <p>&copy; Dinesh Shrestha</p>
+            <div class="footer-container">
+                <p>&copy; Dinesh Shrestha</p>
+            </div>
         </footer>
-		<script src = "./src/resp.js"></script>
-        <script src = "./src/wApp.js"></script>
+		<script src="./src/resp.js"></script>
+        <script src="./src/wApp.js"></script>
     </body>
 </html>

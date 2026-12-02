@@ -6,6 +6,8 @@ const ASSETS_TO_CACHE = [
     "./index.html",
     "./Others.html",
     "./Logo.svg",
+    "./LogoTr.svg",
+    "./LogoBG.svg",
     "./manifest.json",
     "./buttons.css",
     "./canvas.js",
@@ -17,6 +19,8 @@ const ASSETS_TO_CACHE = [
 
     // Icons
     "./Images/Icon/Icon.svg",
+    "./Images/Icon/LogoTr.svg",
+    "./Images/Icon/LogoBG.svg",
     "./Images/Icon/Logo520.png",
     "./Images/Icon/LogoBG.png",
     "./Images/Icon/LogoTr.png",
