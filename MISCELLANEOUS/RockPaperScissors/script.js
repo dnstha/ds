@@ -39,7 +39,7 @@ function result(x){
         if(win){
             Statement.innerHTML = `${symbol[x]}&nbsp;beats&nbsp;${symbol[computer]}`;
             Span.innerText = 'You won!';
-            Span.style.background = 'limegreen';
+            Span.style.background = '#cfffee';
             document.querySelector('#human').value++;
             if (!mute){
                 WonAudio.currentTime = 0;
