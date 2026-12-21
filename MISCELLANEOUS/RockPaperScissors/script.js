@@ -42,15 +42,17 @@ function result(x){
             Span.style.background = 'limegreen';
             document.querySelector('#human').value++;
             if (!mute){
-                WonAudio.play();
+                WonAudio.currentTime = 0;
+                WonAudio.play().catch(() => {});
             }
         }else{
             Statement.innerHTML = `${symbol[computer]}&nbsp;beats&nbsp;${symbol[x]}`;
             Span.innerText = 'You lost!';
             Span.style.background = 'red';
             document.querySelector('#computer').value++;
-            if (!mute){            
-                LostAudio.play();
+            if (!mute){
+                LostAudio.currentTime = 0;
+                LostAudio.play().catch(() => {});
             }
         }
     }
