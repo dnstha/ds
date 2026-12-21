@@ -39,6 +39,7 @@ let polyCoeff = [];
 
 let polyColor, tangentColor, pointColor; // colors
 let nTerms; // Number of terms in the polynomial
+let polyLabel = 'y = 0'; // Cached formatted equation label
 
 // polyn[String.fromCharCode(65)] = 2; // equivalent to polyn.A
 let polyn; // object that stores coefficients and powers of x in polynomial
@@ -225,6 +226,40 @@ function insertX(){
     movingPoint.update();
 }
 
+function evalPolynomial(x, coeffs) {
+    let y = 0;
+    for (let i = 0; i < coeffs.length; i++) {
+        y = y * x + coeffs[i];
+    }
+    return y;
+}
+
+function drawPolynomial(coeffs, color, context = c) {
+    context.strokeStyle = color;
+    context.lineWidth = 2;
+    context.beginPath();
+    for (let i = 0; i <= canvas.width; i++) {
+        const y = PlotY(evalPolynomial(toX(i), coeffs));
+        if (i === 0) {
+            context.moveTo(i, y);
+        } else {
+            context.lineTo(i, y);
+        }
+    }
+    context.stroke();
+}
+
+function formatPolyLabel(coeffs) {
+    const Pexpn = (generatePolynomial(...coeffs).replaceAll('**', '^')).replaceAll(' 1*', ' ').replace('^1', '');
+    if (Pexpn === '') {
+        return 'y = 0';
+    }
+    if (coeffs[0] === 1 && coeffs.length > 1) {
+        return `y = ${Pexpn.replace('1*', '')}`;
+    }
+    return `y = ${Pexpn}`;
+}
+
 function init(){
     c.font = 'bold 24px cambria'
     play = true;
@@ -234,6 +269,7 @@ function init(){
     dx = ((-1)**randomInt(1, 2))*DX;
 
     Draw();
+    polyLabel = formatPolyLabel(cofs);
 
     movingPoint.x = randomInt(-5, 5);
     movingPoint.y = calculateTangent(movingPoint.x);
@@ -247,7 +283,7 @@ function animate() {
     Cv.y = PlotY(movingPoint.y);
 
     connectColorFade(Cv.x, 0, Cv.x, canvas.height, 0.4); // Trace the position of x in the graph
-    drawFunction(generatePolynomial(...cofs), polyColor);
+    drawPolynomial(cofs, polyColor);
     line(tangent.slope, tangent.yInt, tangentColor);
     // drawFunction(c, `(x-2)*(x-3)*(x-6)*(x-4)*(x-1)*(x+1)`, 'yellow')
     if(Cv.x >= canvas.width || Cv.x <= 0){    
@@ -268,17 +304,7 @@ function animate() {
     writeText(c, `Slope of tangent = ${roundUp(tangent.slope, 1000)}`, position.x, position.y - position.gap*2, tangentColor);
     writeText(c, `x = ${roundUp(movingPoint.x,1000)}`, position.x, position.y - position.gap*3, lightColors[1]);
     
-
-    let Pexpn = (generatePolynomial(...cofs).replaceAll('**', '^')).replaceAll(' 1*', ' ').replace('^1', '');
-    if(Pexpn == ''){
-        writeText(c, `y = 0`, position.x, position.y - position.gap*4, polyColor);
-    }else{
-        if(cofs[0] == 1 && cofs.length>1){
-            writeText(c, `y = ${Pexpn.replace('1*', '')}`, position.x, position.y - position.gap*4, polyColor);
-        }else{
-            writeText(c, `y = ${Pexpn}`, position.x, position.y - position.gap*4, polyColor);
-        }
-    }
+    writeText(c, polyLabel, position.x, position.y - position.gap*4, polyColor);
 }
 
 
