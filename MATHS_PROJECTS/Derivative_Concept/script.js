@@ -157,30 +157,41 @@ function calculateTangent(X){
     return Y; // returning Y value to keep track of y coordinate of the moving point
 }
 
-// A function that takes an array of coefficients and returns a string
-function generatePolynomial(...coefficientArray) {
-    // Initialize an empty string to store the result
-    let result = "";
-    let n = coefficientArray.length - 1;
+const SUPERSCRIPTS = {
+    '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+    '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
+};
 
-    for (let i = n; i >= 0; i--) {
-        // Get the current coefficient and the corresponding power of x
-        let coef = coefficientArray[n-i];
-        let power = i;
-        // If the coefficient is zero, skipping it
+const toSuperscript = (n) => String(n).replace(/\d/g, (d) => SUPERSCRIPTS[d]);
+
+function formatPolynomial(coeffs) {
+    let result = '';
+    const maxPower = coeffs.length - 1;
+
+    for (let i = 0; i < coeffs.length; i++) {
+        const coef = coeffs[i];
         if (coef === 0) continue;
-        // If the coefficient is negative, adding a minus sign
-        if (coef < 0) result += " - ";
-        // If the coefficient is positive and not the first term, add a plus sign
-        if (coef > 0 && result !== "") result += " + ";
-        // If the coefficient is not zero, add it to the result.
-        //  We are using absolute value of coefficient because, we have already assigned sign to it
-        if (Math.abs(coef) !== 0) result += Math.abs(coef);
-        // If the power is not zero, add x and the power to the result
-        if (power !== 0) result += `*x**${power}`;
+
+        const power = maxPower - i;
+        const abs = Math.abs(coef);
+
+        if (result === '') {
+            result += coef < 0 ? '-' : '';
+        } else {
+            result += coef < 0 ? ' - ' : ' + ';
+        }
+
+        if (power === 0 || abs !== 1) {
+            result += abs;
+        }
+        if (power === 1) {
+            result += 'x';
+        } else if (power >= 2) {
+            result += `x${toSuperscript(power)}`;
+        }
     }
-    
-    return result;
+
+    return result ? `y = ${result}` : 'y = 0';
 }
 
 function yfx(x, ...P){ // for regular polygons only
@@ -249,17 +260,6 @@ function drawPolynomial(coeffs, color, context = c) {
     context.stroke();
 }
 
-function formatPolyLabel(coeffs) {
-    const Pexpn = (generatePolynomial(...coeffs).replaceAll('**', '^')).replaceAll(' 1*', ' ').replace('^1', '');
-    if (Pexpn === '') {
-        return 'y = 0';
-    }
-    if (coeffs[0] === 1 && coeffs.length > 1) {
-        return `y = ${Pexpn.replace('1*', '')}`;
-    }
-    return `y = ${Pexpn}`;
-}
-
 function init(){
     c.font = 'bold 24px cambria'
     play = true;
@@ -269,7 +269,7 @@ function init(){
     dx = ((-1)**randomInt(1, 2))*DX;
 
     Draw();
-    polyLabel = formatPolyLabel(cofs);
+    polyLabel = formatPolynomial(cofs);
 
     movingPoint.x = randomInt(-5, 5);
     movingPoint.y = calculateTangent(movingPoint.x);
