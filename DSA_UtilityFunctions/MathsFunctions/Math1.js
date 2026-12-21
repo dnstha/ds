@@ -69,8 +69,10 @@ function average(...arg) {
 //     return sum;
 // }
 
-const roundUp = (number, place) => {
-    return Math.round(number * place)/place;
+const roundUp = (number, digits = 3) => {
+    const factor = 10 ** digits;
+    const rounded = Math.round(number * factor) / factor;
+    return Object.is(rounded, -0) ? 0 : rounded;
 }
 
 // Returns a random signed 1, i.e. +1 or -1

@@ -94,29 +94,29 @@ function output() {
     if(modulus(corrCoeff) <= 1) {
         if(yInt < 0) {
             results.innerHTML = `
-                &#x035E;x= ${roundUp(avgX, 1000)}<br>
-                &#x035E;y= ${roundUp(avgY,1000)}<br>
-                &sigma;<sub>x</sub> = ${roundUp(Math.sqrt(denominator.x/X.length), 1000)}<br>
-                &sigma;<sub>y</sub> = ${roundUp(Math.sqrt(denominator.y/X.length), 1000)}<br>
-                r = ${roundUp(corrCoeff, 10000)}<br>
-                y = ${roundUp(Byx, 1000)}x - ${modulus(roundUp(yInt, 1000))}
+                &#x035E;x= ${roundUp(avgX, 3)}<br>
+                &#x035E;y= ${roundUp(avgY, 3)}<br>
+                &sigma;<sub>x</sub> = ${roundUp(Math.sqrt(denominator.x/X.length), 3)}<br>
+                &sigma;<sub>y</sub> = ${roundUp(Math.sqrt(denominator.y/X.length), 3)}<br>
+                r = ${roundUp(corrCoeff, 4)}<br>
+                y = ${roundUp(Byx, 3)}x - ${modulus(roundUp(yInt, 3))}
             `;
         }else{
             results.innerHTML = `
-                &#x035E;x= ${roundUp(avgX, 1000)}<br>
-                &#x035E;y= ${roundUp(avgY, 1000)}<br>
-                &sigma;<sub>x</sub> = ${roundUp(Math.sqrt(denominator.x/X.length), 1000)}<br>
-                &sigma;<sub>y</sub> = ${roundUp(Math.sqrt(denominator.y/X.length), 1000)}<br>
-                r = ${roundUp(corrCoeff, 10000)}<br>
-                y = ${roundUp(Byx, 1000)}x + ${roundUp(yInt, 1000)}
+                &#x035E;x= ${roundUp(avgX, 3)}<br>
+                &#x035E;y= ${roundUp(avgY, 3)}<br>
+                &sigma;<sub>x</sub> = ${roundUp(Math.sqrt(denominator.x/X.length), 3)}<br>
+                &sigma;<sub>y</sub> = ${roundUp(Math.sqrt(denominator.y/X.length), 3)}<br>
+                r = ${roundUp(corrCoeff, 4)}<br>
+                y = ${roundUp(Byx, 3)}x + ${roundUp(yInt, 3)}
             `;
         }
     }else{
         results.innerHTML = `
-            &#x035E;x= ${roundUp(avgX, 1000)}<br>
-            &#x035E;y= ${roundUp(avgY, 1000)}<br>
-            &sigma;<sub>x</sub> = ${roundUp(Math.sqrt(denominator.x/X.length), 1000)}<br>
-            &sigma;<sub>y</sub> = ${roundUp(Math.sqrt(denominator.y/X.length), 1000)}<br>
+            &#x035E;x= ${roundUp(avgX, 3)}<br>
+            &#x035E;y= ${roundUp(avgY, 3)}<br>
+            &sigma;<sub>x</sub> = ${roundUp(Math.sqrt(denominator.x/X.length), 3)}<br>
+            &sigma;<sub>y</sub> = ${roundUp(Math.sqrt(denominator.y/X.length), 3)}<br>
             r = undefined
         `;
     }

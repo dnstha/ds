@@ -217,9 +217,9 @@ function writeEqn(){
     }
     document.querySelector('#eqn').innerHTML = `
         <u>Equation of Circle:</u><br/>
-        Standard: &lpar;x ${sign.x} ${modulus(roundUp(coeffC.h, 1000))}&rpar;<sup>2</sup> + &lpar;y ${sign.y} ${modulus(roundUp(coeffC.k, 1000))}&rpar;<sup>2</sup> = ${roundUp(Rsq, 1000)}
+        Standard: &lpar;x ${sign.x} ${modulus(roundUp(coeffC.h, 3))}&rpar;<sup>2</sup> + &lpar;y ${sign.y} ${modulus(roundUp(coeffC.k, 3))}&rpar;<sup>2</sup> = ${roundUp(Rsq, 3)}
         <br/>
-        General: x<sup>2</sup> + y<sup>2</sup> ${sign.x} ${2 * modulus(roundUp(coeffC.h, 1000))}x ${sign.y} ${2 * modulus(roundUp(coeffC.k, 1000))}y ${sign.c} ${modulus(roundUp((ConstantNumber), 1000))} = 0
+        General: x<sup>2</sup> + y<sup>2</sup> ${sign.x} ${2 * modulus(roundUp(coeffC.h, 3))}x ${sign.y} ${2 * modulus(roundUp(coeffC.k, 3))}y ${sign.c} ${modulus(roundUp((ConstantNumber), 3))} = 0
     `;
 }
 
@@ -239,7 +239,7 @@ function checkRadius(){
                 getEqn();
                 writeEqn();
             }else{
-                alert(`Radius cannot be smaller than half the distance between the two points! Enter a value greater than or equal to ${roundUp(d, 1000)}`);
+                alert(`Radius cannot be smaller than half the distance between the two points! Enter a value greater than or equal to ${roundUp(d, 3)}`);
             }
         }else{
             getEqn();
@@ -335,15 +335,15 @@ function animate() {
 
     writeText(c, `Circle:`, startP.x, startP.y, 'aqua');
     startP.y += gap;
-    writeText(c, `Center (h, k) = P(${roundUp(coeffC.h, 1000)}, ${roundUp(coeffC.k, 1000)})`, startP.x, startP.y, 'aqua');
+    writeText(c, `Center (h, k) = P(${roundUp(coeffC.h, 3)}, ${roundUp(coeffC.k, 3)})`, startP.x, startP.y, 'aqua');
     startP.y += gap;
-    writeText(c, `Radius (r) = ${roundUp(coeffC.r, 1000)}`, startP.x, startP.y, 'aqua');
+    writeText(c, `Radius (r) = ${roundUp(coeffC.r, 3)}`, startP.x, startP.y, 'aqua');
 
     
     for(let i = 0; i<Points.length; i++) {
         let Pname = `${String.fromCharCode(65+i)}`;
         c.fillStyle = clor(i);
-        c.fillText(`\u2022 ${Pname}(${roundUp(Points[i].x, 1000)}, ${roundUp(Points[i].y, 1000)})`, startP.x, startP.y + gap*(i+1));
+        c.fillText(`\u2022 ${Pname}(${roundUp(Points[i].x, 3)}, ${roundUp(Points[i].y, 3)})`, startP.x, startP.y + gap*(i+1));
         c.fillText(`${Pname}`, PlotX(Points[i].x) + 2, PlotY(Points[i].y) - 2); // labelling initial point
     }
 }

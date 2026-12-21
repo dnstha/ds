@@ -181,7 +181,7 @@ function animate() {
     for(let i = 0; i<points.length; i++) {
         let Pname = String.fromCharCode(65+i);
         c.fillStyle = lightColors[i+1];
-        c.fillText(`\u2022 ${Pname}\'(${roundUp(points[i].x, 1000)}, ${roundUp(points[i].y, 1000)})`, startP.x, startP.y + gap*(i+(points.length+4)));
+        c.fillText(`\u2022 ${Pname}\'(${roundUp(points[i].x, 3)}, ${roundUp(points[i].y, 3)})`, startP.x, startP.y + gap*(i+(points.length+4)));
     }
 
     // Connects to the centroid of the triangle

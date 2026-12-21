@@ -96,7 +96,7 @@ function derivaivePow(x, coeff, power=0){ // derivative of a term coefficient * 
             }else{
                 d = 0;
             }
-        }else if((x<0 && roundUp(power%1, 1000) == 0) || x>0){    
+        }else if((x<0 && roundUp(power%1, 3) == 0) || x>0){    
             d = power * coeff * (x**(power-1));
         }else{
             d = undefined;
@@ -297,12 +297,12 @@ function animate() {
     point(Cv.x, Cv.y, pointColor);
     let position = {x:20, y:canvas.height * 0.95, gap: 25}; // positions of the equations
     if(tangent.yInt >= 0) {
-        writeText(c, `Equation of tangent: y = ${roundUp(tangent.slope, 1000)}x + ${roundUp(tangent.yInt, 1000)}`, position.x, position.y - position.gap, tangentColor);
+        writeText(c, `Equation of tangent: y = ${roundUp(tangent.slope, 3)}x + ${roundUp(tangent.yInt, 3)}`, position.x, position.y - position.gap, tangentColor);
     }else{
-        writeText(c, `Equation of tangent: y = ${roundUp(tangent.slope, 1000)}x - ${roundUp(modulus(tangent.yInt), 1000)}`, position.x, position.y - position.gap, tangentColor);
+        writeText(c, `Equation of tangent: y = ${roundUp(tangent.slope, 3)}x - ${roundUp(modulus(tangent.yInt), 3)}`, position.x, position.y - position.gap, tangentColor);
     }
-    writeText(c, `Slope of tangent = ${roundUp(tangent.slope, 1000)}`, position.x, position.y - position.gap*2, tangentColor);
-    writeText(c, `x = ${roundUp(movingPoint.x,1000)}`, position.x, position.y - position.gap*3, lightColors[1]);
+    writeText(c, `Slope of tangent = ${roundUp(tangent.slope, 3)}`, position.x, position.y - position.gap*2, tangentColor);
+    writeText(c, `x = ${roundUp(movingPoint.x, 3)}`, position.x, position.y - position.gap*3, lightColors[1]);
     
     writeText(c, polyLabel, position.x, position.y - position.gap*4, polyColor);
 }

@@ -75,7 +75,7 @@ function graph() {
         point(Px, Py, 'red');
         if(document.querySelector("#x").value == X && document.querySelector("#y").value == Y) {
             c.font = "bold 24px times"
-            c.fillText(`(${roundUp(X, 1000)}, ${roundUp(Y, 1000)})`, Px, Py-5);
+            c.fillText(`(${roundUp(X, 3)}, ${roundUp(Y, 3)})`, Px, Py-5);
         }
     }
 }

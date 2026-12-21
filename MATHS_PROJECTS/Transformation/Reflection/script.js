@@ -261,9 +261,9 @@ function animate() {
             c.fillText(`\u2022 Line of reflection: ${ln.a}x - ${modulus(ln.b)}y = ${ln.c}`, startP.x, startP.y);
         }
     }else if(ln.a == 0 && ln.b != 0){
-        c.fillText(`\u2022 Line of reflection: y = ${roundUp(ln.c/ln.b, 10000)}`, startP.x, startP.y);
+        c.fillText(`\u2022 Line of reflection: y = ${roundUp(ln.c/ln.b, 4)}`, startP.x, startP.y);
     }else if(ln.b == 0 && ln.a != 0){
-        c.fillText(`\u2022 Line of reflection: x = ${roundUp(ln.c/ln.a, 10000)}`, startP.x, startP.y);
+        c.fillText(`\u2022 Line of reflection: x = ${roundUp(ln.c/ln.a, 4)}`, startP.x, startP.y);
     }
     c.font = 'normal 25px times';
     c.fillStyle = 'lime';

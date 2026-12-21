@@ -81,12 +81,12 @@ solve = () => {
     clearSpan();
 
     if(discriminant>=0 || b2==0) {
-        document.getElementById("P1").value = `(${roundUp(P1.x, 1000)}, ${roundUp(P1.y, 1000)})`;
-        document.getElementById("P2").value = `(${roundUp(P2.x, 1000)}, ${roundUp(P2.y, 1000)})`;
+        document.getElementById("P1").value = `(${roundUp(P1.x, 3)}, ${roundUp(P1.y, 3)})`;
+        document.getElementById("P2").value = `(${roundUp(P2.x, 3)}, ${roundUp(P2.y, 3)})`;
         if(discriminant == 0) {
-            s.innerText = `The line is tangent to the curve at point (${roundUp(P1.x, 1000)}, ${roundUp(P1.y, 1000)})`;
+            s.innerText = `The line is tangent to the curve at point (${roundUp(P1.x, 3)}, ${roundUp(P1.y, 3)})`;
         }else if(b2 == 0){
-            s.innerText = `The line intersects the curve at point (${roundUp(P1.x, 1000)}, ${roundUp(P1.y, 1000)})`
+            s.innerText = `The line intersects the curve at point (${roundUp(P1.x, 3)}, ${roundUp(P1.y, 3)})`
         }
     }else if(discriminant<0){
         document.getElementById("P1").value = "";
