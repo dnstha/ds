@@ -1,4 +1,4 @@
-window.addEventListener('load', function(){
+document.addEventListener('DOMContentLoaded', function(){
     const btn = document.querySelector('#navBtn');
     const icon = document.querySelector('#navMenu');
     const loader = document.querySelector('.preloader');
@@ -6,23 +6,76 @@ window.addEventListener('load', function(){
     const intro = document.querySelector('#intro-section p');
     const projectsContainer = document.querySelector('#projects');
     const projectsToggle = document.querySelector('#projects-title');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Preloader and Hero entrance sequence
-    if (loader) {
-        loader.classList.add("preloader-hidden");
-        loader.addEventListener('transitionend', function(){
+    // 1. Preloader and Hero entrance sequence (with fallbacks so slow CDNs or disabled motion never hide hero text)
+    let loaderHandled = false;
+    let heroRevealed = false;
+    let introRevealed = false;
+    let loadTimer;
+    let loaderEndTimer;
+    let introTimer;
+
+    const revealIntro = () => {
+        if (introRevealed) return;
+        introRevealed = true;
+        clearTimeout(introTimer);
+        if (intro) {
+            intro.classList.add('intro-animation');
+        }
+    };
+
+    const revealHero = () => {
+        if (heroRevealed) return;
+        heroRevealed = true;
+        if (header) {
+            header.classList.add('h-animation');
+            if (prefersReducedMotion) {
+                revealIntro();
+            } else {
+                header.addEventListener('animationend', revealIntro, { once: true });
+                introTimer = setTimeout(revealIntro, 700);
+            }
+        } else {
+            revealIntro();
+        }
+    };
+
+    const hideLoader = () => {
+        if (loaderHandled) return;
+        loaderHandled = true;
+        clearTimeout(loadTimer);
+
+        if (!loader) {
+            revealHero();
+            return;
+        }
+
+        if (prefersReducedMotion) {
             if (loader.parentNode) {
                 loader.parentNode.removeChild(loader);
             }
-            if (header) {
-                header.classList.add('h-animation');
-                header.addEventListener('animationend', () => {
-                    if (intro) {
-                        intro.classList.add('intro-animation');
-                    }
-                }, { once: true });
+            revealHero();
+            return;
+        }
+
+        loader.classList.add('preloader-hidden');
+        const finishLoader = () => {
+            clearTimeout(loaderEndTimer);
+            if (loader.parentNode) {
+                loader.parentNode.removeChild(loader);
             }
-        }, { once: true });
+            revealHero();
+        };
+        loader.addEventListener('transitionend', finishLoader, { once: true });
+        loaderEndTimer = setTimeout(finishLoader, 750);
+    };
+
+    if (document.readyState === 'complete') {
+        hideLoader();
+    } else {
+        window.addEventListener('load', hideLoader, { once: true });
+        loadTimer = setTimeout(hideLoader, 2500);
     }
 
     // 2. Hamburger icon state handler (pure class toggling - preserves DOM)
