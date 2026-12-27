@@ -1027,20 +1027,3 @@ footer p {
         padding: 0.75rem 0.85rem;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .preloader {
-        transition: none;
-    }
-
-    .preloader::after {
-        animation: none;
-    }
-
-    #intro-section h1,
-    #intro-section p {
-        opacity: 1;
-        transform: none;
-        animation: none;
-    }
-}

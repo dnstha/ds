@@ -6,9 +6,8 @@ document.addEventListener('DOMContentLoaded', function(){
     const intro = document.querySelector('#intro-section p');
     const projectsContainer = document.querySelector('#projects');
     const projectsToggle = document.querySelector('#projects-title');
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Preloader and Hero entrance sequence (with fallbacks so slow CDNs or disabled motion never hide hero text)
+    // 1. Preloader and Hero entrance sequence (with timeout fallbacks so slow CDNs or missed events never hide hero text)
     let loaderHandled = false;
     let heroRevealed = false;
     let introRevealed = false;
@@ -30,12 +29,8 @@ document.addEventListener('DOMContentLoaded', function(){
         heroRevealed = true;
         if (header) {
             header.classList.add('h-animation');
-            if (prefersReducedMotion) {
-                revealIntro();
-            } else {
-                header.addEventListener('animationend', revealIntro, { once: true });
-                introTimer = setTimeout(revealIntro, 700);
-            }
+            header.addEventListener('animationend', revealIntro, { once: true });
+            introTimer = setTimeout(revealIntro, 700);
         } else {
             revealIntro();
         }
@@ -47,14 +42,6 @@ document.addEventListener('DOMContentLoaded', function(){
         clearTimeout(loadTimer);
 
         if (!loader) {
-            revealHero();
-            return;
-        }
-
-        if (prefersReducedMotion) {
-            if (loader.parentNode) {
-                loader.parentNode.removeChild(loader);
-            }
             revealHero();
             return;
         }
