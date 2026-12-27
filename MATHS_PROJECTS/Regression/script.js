@@ -120,8 +120,8 @@ function output() {
             r = undefined
         `;
     }
-    if(typeof Byx == "number") {
-        L.clearRect(0,0, canvas.width, canvas.height);
+    L.clearRect(0,0, canvas.width, canvas.height);
+    if(Number.isFinite(Byx) && Number.isFinite(yInt)) {
         line(Byx, yInt, lineColor, L);
     }
 }

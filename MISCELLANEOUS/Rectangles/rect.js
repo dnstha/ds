@@ -30,10 +30,8 @@ function Rectangle(x, y, l, b, dx, dy){
     this.color = colorArr[Math.floor(Math.random()*colorArr.length)];
 
     this.draw = function(){
-        c.beginPath();
-        c.fillRect(this.x, this.y, this.l, this.b, this.dx, this.dy);
-        c.fillStyle = this.color; //color
-        c.fill();
+        c.fillStyle = this.color;
+        c.fillRect(this.x, this.y, this.l, this.b);
     }
 
     this.update = function(){

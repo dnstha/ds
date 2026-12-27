@@ -12,7 +12,7 @@ const mouse = {
 const colors = [
     '#00bdff',
     '#4d39ce',
-    '#p88eff',
+    '#b88eff',
     '#FF81D0',
     '#B8F0FD',
     '#F2C9E0'

@@ -171,12 +171,12 @@ function addPoint() {
             init();
 
             if (charV !== 1){
+                repeated = false;
                 for (let j = 0; j < Points.length; j++){
                     if(Number(x) === Points[j].x && Number(y) === Points[j].y){
                         alert('Point repeated! Please enter a different coordinate!');
                         repeated = true;
-                    }else{
-                        repeated = false;
+                        break;
                     }
                 }
                 if(!repeated){

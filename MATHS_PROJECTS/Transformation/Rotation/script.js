@@ -98,7 +98,7 @@ function init(){
         points[i].y = initialPoints[i].y;
     }
     totAngle = 0;
-    angle = rotAngle/(Math.ceil(modulus(rotAngle)/100)*100);
+    angle = rotAngle === 0 ? 0 : rotAngle / (Math.ceil(modulus(rotAngle) / 100) * 100);
 
     c.lineJoin = "bevel"; // makes the corners smoother
 }
