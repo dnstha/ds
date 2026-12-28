@@ -47,17 +47,22 @@ getValues = () => {
         B = b1 - m;
         C = c1 - c2/b2;
         discriminant = B*B - 4*A*C;
+    }else{
+        discriminant = undefined;
     }
     denominator = 2*A;
     if (a1 != 0 && (filled("#a2") || filled("#b2"))) {
-        if((discriminant>0 && b2!=0) || b2==0){
-            if(b2 == 0) { // If the line is parallel to Y-axis
+        if(b2 == 0){ // If the line is parallel to Y-axis
+            if(a2 != 0){
                 P1.x = c2/a2;
-                P2.x = P1.x;
+                P1.y = (a1*P1.x + b1)*P1.x + c1;
             }else{
-                P1.x = (-B + Math.sqrt(discriminant)) / denominator;
-                P2.x = (-B - Math.sqrt(discriminant)) / denominator;
+                P1.x = P1.y = undefined;
             }
+            P2.x = P2.y = undefined;
+        }else if(discriminant > 0){
+            P1.x = (-B + Math.sqrt(discriminant)) / denominator;
+            P2.x = (-B - Math.sqrt(discriminant)) / denominator;
 
             if(P1.x > P2.x) {
                 let swap = P1.x;
@@ -80,13 +85,15 @@ solve = () => {
     getCoeff();
     clearSpan();
 
-    if(discriminant>=0 || b2==0) {
+    if(b2 == 0){
+        document.getElementById("P1").value = `(${roundUp(P1.x, 3)}, ${roundUp(P1.y, 3)})`;
+        document.getElementById("P2").value = "";
+        s.innerText = `The line intersects the curve at point (${roundUp(P1.x, 3)}, ${roundUp(P1.y, 3)})`;
+    }else if(discriminant>=0) {
         document.getElementById("P1").value = `(${roundUp(P1.x, 3)}, ${roundUp(P1.y, 3)})`;
         document.getElementById("P2").value = `(${roundUp(P2.x, 3)}, ${roundUp(P2.y, 3)})`;
         if(discriminant == 0) {
             s.innerText = `The line is tangent to the curve at point (${roundUp(P1.x, 3)}, ${roundUp(P1.y, 3)})`;
-        }else if(b2 == 0){
-            s.innerText = `The line intersects the curve at point (${roundUp(P1.x, 3)}, ${roundUp(P1.y, 3)})`
         }
     }else if(discriminant<0){
         document.getElementById("P1").value = "";
@@ -98,8 +105,9 @@ solve = () => {
 };
 
 function final(){
-    if(!filled(".qcomp")){
-        alert("Enter the coefficient of x^2!");
+    getCoeff();
+    if(!filled(".qcomp") || a1 === 0){
+        alert("Enter a non-zero coefficient of x^2!");
     }else if(a2==0 && b2==0){
         alert("Enter coefficient of either x or y!")
     }else{    
@@ -239,23 +247,27 @@ function graph() {
     }
     
     if(b2 == 0) {
-        c.strokeStyle = color2;
-        c.beginPath();
-        for(let j=0; j<canvas.height;j++){
-            c.lineTo(Origin.x + c2/a2 * scale, j);
+        if(a2 != 0){
+            c.strokeStyle = color2;
+            c.beginPath();
+            for(let j=0; j<canvas.height;j++){
+                c.lineTo(Origin.x + c2/a2 * scale, j);
+            }
+            c.stroke();
+            if(a1 != 0 && Number.isFinite(P1.x) && Number.isFinite(P1.y)){
+                point(PlotX(P1.x), PlotY(P1.y), "black");
+            }
         }
-        c.stroke();
-        point(PlotX(P1.x), PlotY(P1.y), "black");
     }else{
         m = -a2/b2;
         yInt = c2/b2;
         line(m, yInt, color2);
-    }
-    if(discriminant > 0 && a1 != 0){
-        point(PlotX(P1.x), PlotY(P1.y), "black");
-        point(PlotX(P2.x), PlotY(P2.y), "black");
-    }else if(discriminant == 0 && a1 != 0) {
-        point(PlotX(P1.x), PlotY(P1.y), "black");
+        if(discriminant > 0 && a1 != 0){
+            point(PlotX(P1.x), PlotY(P1.y), "black");
+            point(PlotX(P2.x), PlotY(P2.y), "black");
+        }else if(discriminant == 0 && a1 != 0) {
+            point(PlotX(P1.x), PlotY(P1.y), "black");
+        }
     }
 }
 
@@ -271,4 +283,5 @@ document.getElementById("clear").onclick = function() {
     // Clearing all the values of coefficients to avoid bugs while resizing or doing later tasks
     P1.x = P1.y = P2.x = P2.y = undefined;
     a1 = a2 = b1 = b2 = c1 = c2 = undefined;
+    discriminant = undefined;
 };
