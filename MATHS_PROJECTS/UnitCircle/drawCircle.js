@@ -31,8 +31,8 @@ function Circle(x, y, radius) {
 function draw_circle(){
     graphColor = 'white';
     drawGraph();
-    xUnitGrids(ctx, 'white');
-    yUnitGrids(ctx, 'white');
+    xUnitGrids('white');
+    yUnitGrids('white');
     Origin.x = circlePage.width/2;
     Origin.y = circlePage.height/2;
     UnitCircle = new Circle(Origin.x, Origin.y, 250);

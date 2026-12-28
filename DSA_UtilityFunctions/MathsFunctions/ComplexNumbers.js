@@ -4,7 +4,7 @@ function Complex(x, y) {
     this.x = x;
     this.y = y;
     this.r = Math.sqrt(this.x*this.x + this.y*this.y);
-    this.arg = invCos(this.x/this.r, this.y);
+    this.arg = this.r === 0 ? 0 : invCos(Math.max(-1, Math.min(1, this.x / this.r)), this.y);
 
     this.translate = function(a, b) { // translating vector Vx and Vy
         this.x += a;
@@ -88,8 +88,10 @@ reflectPoint = (x1, y1, a1, b1, c1) => {
 invertCirclePoint = (pntX, pntY, centerX, centerY, radius) => {
     let m = pntX - centerX;
     let n = pntY - centerY;
+    let d = m*m + n*n;
+    if (d === 0) return null;
     let invertedP = {x:0, y:0};
-    invertedP.x =  centerX + (radius*radius*m)/(m*m + n*n);
-    invertedP.y =  centerY + (radius*radius*n)/(m*m + n*n);
+    invertedP.x =  centerX + (radius*radius*m)/d;
+    invertedP.y =  centerY + (radius*radius*n)/d;
     return invertedP;
 }

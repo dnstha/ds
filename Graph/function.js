@@ -144,7 +144,7 @@ parabola = (context, a, vertex_X, vertex_Y, color) => {
         // drawing left side of the vertex
         context.beginPath();
         for(let i=0; i<=lDist;i++){
-            c.lineTo(vertex_X-i, vertex_Y-i*i*a);
+            context.lineTo(vertex_X-i, vertex_Y-i*i*a);
         }
         context.stroke();
     }else if(vertex_X<0 || vertex_X>window.innerWidth){

@@ -114,8 +114,9 @@ function invert(){
     points = [];
     finalPoints = [];
     for(let i = 0; i<initialPoints.length; i++) {
-        finalPoints.push(invertCirclePoint(initialPoints[i].x, initialPoints[i].y, invC.h, invC.k, invC.r));
-        points.push(new Vertex(PlotX(initialPoints[i].x), PlotY(initialPoints[i].y), PlotX(finalPoints[i].x), PlotY(finalPoints[i].y)));
+        const inverted = invertCirclePoint(initialPoints[i].x, initialPoints[i].y, invC.h, invC.k, invC.r);
+        finalPoints.push(inverted);
+        points.push(inverted ? new Vertex(PlotX(initialPoints[i].x), PlotY(initialPoints[i].y), PlotX(inverted.x), PlotY(inverted.y)) : null);
     }
 }
 
@@ -184,8 +185,9 @@ function init(){
                     initialPoints[i] = new Plot(randomInt(-12,12), randomInt(-12,12));
                 }
             }
-            finalPoints.push(invertCirclePoint(initialPoints[i].x, initialPoints[i].y, invC.h, invC.k, invC.r));
-            points.push(new Vertex(PlotX(initialPoints[i].x), PlotY(initialPoints[i].y), PlotX(finalPoints[i].x), PlotY(finalPoints[i].y)));
+            const inverted = invertCirclePoint(initialPoints[i].x, initialPoints[i].y, invC.h, invC.k, invC.r);
+            finalPoints.push(inverted);
+            points.push(inverted ? new Vertex(PlotX(initialPoints[i].x), PlotY(initialPoints[i].y), PlotX(inverted.x), PlotY(inverted.y)) : null);
         }
     }
     else{
@@ -217,10 +219,12 @@ function animate() {
     writeText(c, `C`, PlotX(invC.h)+1, PlotY(invC.k)-1, 'aqua');
     
     for(let n = 0; n<points.length; n++) {
+        if(!points[n]) continue;
         connectColorFade(PlotX(initialPoints[n].x), PlotY(initialPoints[n].y), points[n].x, points[n].y, 0.7);
     }
 
     points.forEach((p,i) => {
+        if(!p) return;
         point(p.x, p.y, clor(i));
         p.update();
     });
@@ -253,7 +257,9 @@ function animate() {
             c.fillStyle = clor(i);
             c.fillText(`\u2022 ${Pname}(${initialPoints[i].x}, ${initialPoints[i].y})`, startP.x, startP.y + gap*(i+2));
             c.fillText(`${Pname}`, PlotX(initialPoints[i].x) + 2, PlotY(initialPoints[i].y) - 2); // labelling initial point
-            c.fillText(`${Pname}\'`, points[i].x + 2, points[i].y - 2); // labelling moving point
+            if(points[i]) {
+                c.fillText(`${Pname}\'`, points[i].x + 2, points[i].y - 2); // labelling moving point
+            }
         }
 
         c.fillStyle = 'yellow';
@@ -261,7 +267,11 @@ function animate() {
         for(let i = 0; i<initialPoints.length; i++) {
             let Pname = `P${i+1}`;
             c.fillStyle = clor(i);
-            c.fillText(`\u2022 ${Pname}\'(${Math.round(toX(points[i].x)*1000)/1000}, ${Math.round(toY(points[i].y)*1000)/1000})`, startP.x, startP.y + gap*(i+initialPoints.length+3));
+            if(points[i]) {
+                c.fillText(`\u2022 ${Pname}\'(${Math.round(toX(points[i].x)*1000)/1000}, ${Math.round(toY(points[i].y)*1000)/1000})`, startP.x, startP.y + gap*(i+initialPoints.length+3));
+            } else {
+                c.fillText(`\u2022 ${Pname}\'(\u221E — at center)`, startP.x, startP.y + gap*(i+initialPoints.length+3));
+            }
         }
     }
 }
